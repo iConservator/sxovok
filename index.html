@@ -2,8 +2,10 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Сховок</title>
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <meta name="theme-color" content="#f3f2ef" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#111112" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,11 +14,12 @@
 <meta name="apple-mobile-web-app-title" content="Сховок">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f3f2ef;--card:#fff;--chip:#fff;--ink:#141414;--mute:#6f6c66;--line:#e2dfd9;--soft:#e9e7e2;--acc:#e4727d;--red:#b84f58;--redbg:rgba(228,114,125,.15);--ease:cubic-bezier(.2,.8,.2,1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111112;--card:#1c1c1e;--chip:#1f1f21;--ink:#f2f1ee;--mute:#98958f;--line:#2d2d30;--soft:#28282b;--acc:#e98a93;--red:#ee9ba2;--redbg:rgba(233,138,147,.13)}}
-:root[data-theme=dark]{--bg:#111112;--card:#1c1c1e;--chip:#1f1f21;--ink:#f2f1ee;--mute:#98958f;--line:#2d2d30;--soft:#28282b;--acc:#e98a93;--red:#ee9ba2;--redbg:rgba(233,138,147,.13)}
+:root{color-scheme:light;--bg:#f3f2ef;--card:#fff;--chip:#fff;--ink:#141414;--mute:#6f6c66;--line:#e2dfd9;--soft:#e9e7e2;--acc:#e4727d;--red:#b84f58;--redbg:rgba(228,114,125,.15);--ease:cubic-bezier(.2,.8,.2,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111112;--card:#1c1c1e;--chip:#1f1f21;--ink:#f2f1ee;--mute:#98958f;--line:#2d2d30;--soft:#28282b;--acc:#e98a93;--red:#ee9ba2;--redbg:rgba(233,138,147,.13)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111112;--card:#1c1c1e;--chip:#1f1f21;--ink:#f2f1ee;--mute:#98958f;--line:#2d2d30;--soft:#28282b;--acc:#e98a93;--red:#ee9ba2;--redbg:rgba(233,138,147,.13)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 14px;transition:background .18s,color .18s,border-color .18s,transform .12s}
 button:active{transform:scale(.97)}
@@ -35,8 +38,8 @@ a{color:inherit}svg{display:block}
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--bg)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .top{display:flex;gap:8px;align-items:center;padding-top:14px;height:58px}
 .logo{font-weight:750;font-size:24px;letter-spacing:-.02em;margin-right:auto;display:flex;align-items:center;gap:8px;overflow:hidden}
 .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#30c46f;transition:background .3s}.dot.off{background:var(--mute)}
@@ -50,7 +53,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg)}
 .chip i{font-style:normal;color:var(--mute);font-size:13px;transition:color .18s}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip.on i{color:inherit;opacity:.6}
-main{padding:6px 0 80px}
+main.wrap{padding-top:6px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .meta{font-size:13px;color:var(--mute);margin:0 0 12px;height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* --w: ширина картки, --g: відстань між картками; ряд завжди по центру */
 .grid{--w:200px;--g:24px;display:grid;grid-template-columns:repeat(auto-fit,min(var(--w),calc(50% - var(--g)/2 - .5px)));justify-content:center;gap:calc(var(--g) + 6px) var(--g);padding:8px 2px}
@@ -79,7 +82,7 @@ main{padding:6px 0 80px}
 .empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
 .hint{font-size:13px;color:var(--mute)}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
-.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .3s var(--ease)}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;max-height:calc(100dvh - env(safe-area-inset-top) - 24px);overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .3s var(--ease)}
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:22px}}
 .sheet,.sheet textarea{scrollbar-width:none}.sheet::-webkit-scrollbar,.sheet textarea::-webkit-scrollbar{display:none}
 .sheet h2{margin:0 0 14px;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -297,13 +300,32 @@ function linkInfo(u){
 const KIND={youtube:'YouTube',image:'Зображення',video:'Відео',audio:'Аудіо',pdf:'PDF'};
 
 /* ---------- прев’ю з інтернету ---------- */
-let netBlocked=false,busy=false;const STALE=7*864e5;
+let netBlocked=false,busy=false;const STALE=30*864e5;
+/* microlink дозволяє лише кілька безкоштовних запитів за період; час наступного запам'ятовується */
+let limitUntil=+load('sxovok.limit')||0;
+const limited=()=>Date.now()<limitUntil;
+function noteLimit(r){
+ const reset=+r.headers.get('x-rate-limit-reset')*1000,left=r.headers.get('x-rate-limit-remaining');
+ if(r.status!==429&&left!=='0')return;
+ limitUntil=reset>Date.now()?Math.min(reset,Date.now()+864e5):Date.now()+36e5;save('sxovok.limit',limitUntil);
+}
+const viaMicrolink=it=>{const L=linkInfo(it.url);return!L.yt&&L.kind!=='image'};
+const limitAt=()=>(new Date(limitUntil).getDate()===new Date().getDate()?'':'завтра, ')+hm(limitUntil);
+const limitMsg=()=>'наступні прев’ю: '+limitAt();
+const cleanUrl=u=>{const x=parseUrl(u);if(!x)return u;[...x.searchParams.keys()].forEach(k=>{if(/^(utm_.*|fbclid|gclid|igsh|igshid|fqnt)$/i.test(k))x.searchParams.delete(k)});return x.href};
+/* YouTube і прямі посилання на зображення обходяться без microlink і його ліміту */
+async function getInfo(L,it){
+ if(L.yt){try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+L.yt));if(r.ok){const j=await r.json();return{title:j.title,description:j.author_name,publisher:'YouTube'}}}catch(e){}return{publisher:'YouTube'}}
+ if(L.kind==='image')return{};
+ if(limited())throw Object.assign(new Error('limit'),{limit:true});
+ const r=await fetch('https://api.microlink.io/?url='+encodeURIComponent(cleanUrl(L.href||it.url)));noteLimit(r);
+ if(r.status===429)throw Object.assign(new Error('limit'),{limit:true});
+ const j=await r.json();return j&&j.status==='success'&&j.data||{};
+}
 async function getBlobFrom(url){try{const r=await fetch(url);if(!r.ok)return null;const b=await r.blob();return /^image\//.test(b.type)&&b.size>500?b:null}catch(e){return null}}
 async function fetchMeta(it){
  const L=linkInfo(it.url);const m={at:Date.now()};
- const r=await fetch('https://api.microlink.io/?url='+encodeURIComponent(L.href||it.url));
- if(r.status===429)throw Object.assign(new Error('limit'),{limit:true});
- const j=await r.json();const d=j&&j.data||{};
+ const d=await getInfo(L,it);
  m.title=String(d.title||'').slice(0,200);m.desc=String(d.description||'').slice(0,400);m.site=String(d.publisher||'').slice(0,80);
  const img=d.image&&d.image.url||(L.yt?`https://i.ytimg.com/vi/${L.yt}/hqdefault.jpg`:'')||(L.kind==='image'?L.href:'')||d.logo&&d.logo.url||'';
  if(img&&/^https:\/\//.test(img)){
@@ -314,14 +336,16 @@ async function fetchMeta(it){
 }
 async function refresh(force){
  if(busy||netBlocked||!navigator.onLine)return;busy=true;
- const q=items.filter(i=>i.type==='link'&&!i.deleted&&(force===i.id||!i.meta||Date.now()-i.meta.at>STALE));
+ const q=items.filter(i=>i.type==='link'&&!i.deleted&&(force===i.id||!i.meta||Date.now()-i.meta.at>STALE)).sort((a,b)=>(b.id===force)-(a.id===force)||!!a.meta-!!b.meta||b.created-a.created);
+ let wait=0;
  for(const it of q){
   if(!navigator.onLine)break;
+  if(limited()&&viaMicrolink(it)){wait++;continue}
   try{await fetchMeta(it);bump()}
-  catch(e){if(e.limit){set({msg:'ліміт прев’ю на сьогодні'});break}if(e instanceof TypeError){netBlocked=true;set({msg:'прев’ю оновлюються лише у файлі'});break}}
-  await new Promise(r=>setTimeout(r,500));
+  catch(e){if(e.limit){wait++;continue}if(e instanceof TypeError){netBlocked=true;set({msg:'прев’ю оновлюються лише у файлі'});break}}
+ await new Promise(r=>setTimeout(r,500));
  }
- busy=false;
+ busy=false;if(!netBlocked)set({msg:wait?limitMsg():''});
 }
 
 /* ---------- дрібниці ---------- */
@@ -413,7 +437,7 @@ function Detail({it}){
  const L=it.type==='link'?linkInfo(it.url):null,m=it.meta||{};
  const [fh,setFh]=useState(null);
  useEffect(()=>{if(it.type==='media')blobUrl(it.id).then(setFh)},[it.id,it.updated]);
- const re=()=>{if(!navigator.onLine)return toast('Немає інтернету — прев’ю оновиться, щойно він з’явиться');netBlocked=false;it.meta=null;bump();refresh(it.id);toast('Оновлюю прев’ю…')};
+ const re=()=>{if(!navigator.onLine)return toast('Немає інтернету — прев’ю оновиться, щойно він з’явиться');if(limited()&&viaMicrolink(it))return toast('Безкоштовні прев’ю вичерпано. Наступна спроба: '+limitAt());netBlocked=false;refresh(it.id);toast('Оновлюю прев’ю…')};
  const edit=()=>set({view:{k:'ed',it}}),rm=()=>del(it);
  let right;
  if(L)right=html`<small>Сайт</small><b>${m.site||L.host}</b><span>${KIND[L.kind]||(m.site?L.host:'вебсторінка')}</span>`;
