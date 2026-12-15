@@ -372,13 +372,16 @@ async function fetchMeta(it){
   const b=PREVIEW?await shrink(await getBlobFrom(PREVIEW.replace(/\/$/,'')+'/img?url='+encodeURIComponent(img))):await getBlobFrom('https://wsrv.nl/?url='+encodeURIComponent(img)+'&w=640&h=640&fit=cover&output=jpg&q=78')||await getBlobFrom(img);
   if(b){await db.putBlob('pv:'+it.id,b);dropUrl('pv:'+it.id);m.img=1}else if(/^https:/.test(img))m.imgUrl=img;
  }
+ if(!m.img&&!m.imgUrl&&(m.title||m.desc))m.noimg=1; /* у сторінки справді немає картинки */
  /* невдала спроба не стирає вже наявне прев'ю */
- const o=it.meta;if(!m.title&&!m.img&&!m.imgUrl&&o&&(o.title||o.img||o.imgUrl))it.meta=Object.assign({},o,{at:m.at});else it.meta=m;await db.put(it);
+ const o=it.meta;if(!m.title&&!m.img&&!m.imgUrl&&o&&(o.title||o.img||o.imgUrl))it.meta=Object.assign({},o,{at:m.at,try:m.at});else it.meta=m;await db.put(it);
 }
+/* картинки прев'ю не синхронізуються, тож пристрій, що отримав посилання, завантажує її сам */
+const noPic=i=>!!(i.meta&&(i.meta.title||i.meta.desc)&&!i.meta.img&&!i.meta.imgUrl&&!i.meta.noimg&&!(Date.now()-(i.meta.try||0)<864e5));
 async function refresh(force){
  if(busy){refreshAgain=true;return}
  if(netBlocked||!navigator.onLine)return;busy=true;
- const q=items.filter(i=>i.type==='link'&&!i.deleted&&(force===i.id||!i.meta||Date.now()-i.meta.at>(i.meta.title||i.meta.img?STALE:3*864e5))).sort((a,b)=>(b.id===force)-(a.id===force)||!!a.meta-!!b.meta||b.created-a.created);
+ const q=items.filter(i=>i.type==='link'&&!i.deleted&&(force===i.id||!i.meta||Date.now()-i.meta.at>(i.meta.title||i.meta.img?STALE:3*864e5)||noPic(i))).sort((a,b)=>(b.id===force)-(a.id===force)||!!a.meta-!!b.meta||b.created-a.created);
  let wait=0;
  for(const it of q){
   if(!navigator.onLine)break;
@@ -614,7 +617,7 @@ async function zip(obj){const raw=new TextEncoder().encode(JSON.stringify(obj)),
 async function unzip(b){const body=b.subarray(1);if(b[0]===1&&typeof DecompressionStream==='undefined')throw Object.assign(new Error('old'),{old:true});return JSON.parse(new TextDecoder().decode(b[0]===1?await pipe(body,new DecompressionStream('deflate')):body))}
 function devName(){const u=navigator.userAgent;return /iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Android-телефон':'Android-планшет'):/Windows/.test(u)?'Комп’ютер з Windows':/Mac/.test(u)?'Mac':'Пристрій'}
 function setSy(v){sy=v;save('sxovok.sync',v);lastSig=null;bump()}
-const vaultOf=()=>({v:2,at:Date.now(),items:syncable(items).map(i=>{const o=Object.assign({},i);if(o.meta){o.meta=Object.assign({},o.meta);delete o.meta.img}return o})});
+const vaultOf=()=>({v:2,at:Date.now(),items:syncable(items).map(i=>{const o=Object.assign({},i);if(o.meta){o.meta=Object.assign({},o.meta);delete o.meta.img;delete o.meta.try}return o})});
 /* кожен пристрій колись створив власні записи-приклади; після об'єднання лишається один набір.
    Усі пристрої обирають той самий запис (з найменшим id), тож нічого зайвого не зникає. */
 const EXAMPLE=i=>i.cats.some(c=>c.toLowerCase()==='приклад')&&(i.type==='link'&&/^https:\/\/(developer\.mozilla\.org\/uk\/docs\/Web\/API\/IndexedDB_API|www\.youtube\.com\/watch\?v=jNQXAC9IVRw)$/.test(i.url)?'l:'+i.url:i.type==='note'&&/^Вставте посилання або текст будь-де/.test(i.text||'')?'n':'');
