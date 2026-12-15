@@ -32,7 +32,8 @@ export default {
       const target = check(me.searchParams.get('url'), me.hostname);
       return me.pathname === '/img' ? await image(target, me, head) : json(await page(target, me), 200, head);
     } catch (e) {
-      return json({ error: e instanceof Refused ? e.message : 'unavailable' }, e instanceof Refused ? 422 : 502, head);
+      /* сайт не віддав прев'ю: це звичайна відповідь, а не помилка сервісу */
+      return json({ error: e instanceof Refused ? e.message : 'unavailable' }, e instanceof Refused ? 422 : 200, head);
     }
   },
 };
@@ -104,7 +105,34 @@ async function image(target, me, head) {
   return new Response(join(data), { headers: { ...head, 'content-type': type, 'cache-control': 'private, max-age=86400' } });
 }
 
+/* Instagram не пускає невідомі сервери до сторінок, але віддає публічну сторінку
+   вбудовування, яку сайти використовують, щоб показувати дописи. */
+async function instagram(target, me) {
+  const m = target.pathname.match(/^\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]{5,})/);
+  if (!m) return null;
+  const embed = new URL('https://www.instagram.com/' + (m[1] === 'tv' ? 'tv' : m[1] === 'p' ? 'p' : 'reel') + '/' + m[2] + '/embed/captioned/');
+  const { r } = await get(embed, me.hostname, 'text/html');
+  const html = new TextDecoder().decode(join(await read(r, 1024 * 1024)));
+  const img = (html.match(/<img[^>]*class="EmbeddedMediaImage"[^>]*>/) || [''])[0];
+  const user = text((html.match(/class="UsernameText"[^>]*>([^<]*)</) || [])[1] || '');
+  let cap = (html.match(/class="Caption"[^>]*>([\s\S]*?)(?:<div class="CaptionComments"|<\/div>)/) || [])[1] || '';
+  cap = text(cap.replace(/<a[^>]*class="CaptionUsername"[\s\S]*?<\/a>/, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ''));
+  const src = attrs(img).src;
+  if (!src && !cap) throw new Error('empty embed');
+  let image = '';
+  try { image = src ? check(src, me.hostname).href : ''; } catch {}
+  return {
+    title: (cap ? cap.slice(0, 100) + (cap.length > 100 ? '…' : '') : user ? '@' + user + ' в Instagram' : 'Instagram').slice(0, 200),
+    description: (user ? '@' + user + (cap ? ': ' : '') : '') + cap.slice(0, 380),
+    publisher: 'Instagram',
+    image,
+  };
+}
+
 async function page(target, me) {
+  if (/(^|\.)instagram\.com$/.test(target.hostname)) {
+    try { const ig = await instagram(target, me); if (ig) return ig; } catch {}
+  }
   const { r, url } = await get(target, me.hostname, 'text/html,application/xhtml+xml,*/*;q=0.5');
   const type = (r.headers.get('content-type') || '').toLowerCase();
   if (/^image\//.test(type)) { await r.body?.cancel(); return { title: '', description: '', publisher: '', image: url.href }; }

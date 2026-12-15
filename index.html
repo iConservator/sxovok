@@ -327,7 +327,7 @@ async function getInfo(L,it){
  if(L.yt){try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+L.yt));if(r.ok){const j=await r.json();return{title:j.title,description:j.author_name,publisher:'YouTube'}}}catch(e){}return{publisher:'YouTube'}}
  if(L.kind==='image')return{};
  if(PREVIEW){
-  let r;try{r=await fetch(PREVIEW.replace(/\/$/,'')+'/?url='+encodeURIComponent(L.href||it.url))}catch(e){throw Object.assign(new Error('down'),{down:true})}
+  let r;try{r=await fetch(PREVIEW.replace(/\/$/,'')+'/?url='+encodeURIComponent(cleanUrl(L.href||it.url)))}catch(e){throw Object.assign(new Error('down'),{down:true})}
   return r.ok?r.json():{};
  }
  if(limited())throw Object.assign(new Error('limit'),{limit:true});
