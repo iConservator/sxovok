@@ -171,6 +171,12 @@ textarea{min-height:90px;resize:vertical}
 .sw{flex:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s var(--ease)}
 [aria-pressed=true] .sw{background:#30c46f}[aria-pressed=true] .sw::after{transform:translateX(18px)}
+.code{font:600 24px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:14px 8px;background:var(--soft);border-radius:12px;margin:10px 0 4px;user-select:all;overflow-wrap:anywhere}
+.devs{display:flex;flex-direction:column;gap:2px;margin:10px 0}
+.devs>div{display:flex;align-items:center;gap:10px;min-height:48px}
+.devs b{font-weight:600;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.devs small{color:var(--mute);font-size:13px;white-space:nowrap}
+.devs button{min-height:36px;padding:0 10px;font-size:14px;color:var(--red)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;font-size:14px;max-width:calc(100% - 32px);min-height:50px;animation:fade .2s}
 .ghost{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .ghost *{animation:none!important;transition:none!important}
@@ -180,6 +186,9 @@ textarea{min-height:90px;resize:vertical}
 <script>!function(e,n){"object"==typeof exports&&"undefined"!=typeof module?n(exports):"function"==typeof define&&define.amd?define(["exports"],n):n(e.htmPreact={})}(this,function(e){var n,_,t,o,r,u,l,i={},c=[],f=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i;function s(e,n){for(var _ in n)e[_]=n[_];return e}function a(e){var n=e.parentNode;n&&n.removeChild(e)}function p(e,_,t){var o,r,u,l={};for(u in _)"key"==u?o=_[u]:"ref"==u?r=_[u]:l[u]=_[u];if(arguments.length>2&&(l.children=arguments.length>3?n.call(arguments,2):t),"function"==typeof e&&null!=e.defaultProps)for(u in e.defaultProps)void 0===l[u]&&(l[u]=e.defaultProps[u]);return h(e,l,o,r,null)}function h(e,n,o,r,u){var l={type:e,props:n,key:o,ref:r,__k:null,__:null,__b:0,__e:null,__d:void 0,__c:null,__h:null,constructor:void 0,__v:null==u?++t:u};return null!=_.vnode&&_.vnode(l),l}function d(e){return e.children}function v(e,n){this.props=e,this.context=n}function y(e,n){if(null==n)return e.__?y(e.__,e.__.__k.indexOf(e)+1):null;for(var _;n<e.__k.length;n++)if(null!=(_=e.__k[n])&&null!=_.__e)return _.__e;return"function"==typeof e.type?y(e):null}function m(e){var n,_;if(null!=(e=e.__)&&null!=e.__c){for(e.__e=e.__c.base=null,n=0;n<e.__k.length;n++)if(null!=(_=e.__k[n])&&null!=_.__e){e.__e=e.__c.base=_.__e;break}return m(e)}}function g(e){(!e.__d&&(e.__d=!0)&&o.push(e)&&!k.__r++||u!==_.debounceRendering)&&((u=_.debounceRendering)||r)(k)}function k(){for(var e;k.__r=o.length;)e=o.sort(function(e,n){return e.__v.__b-n.__v.__b}),o=[],e.some(function(e){var n,_,t,o,r,u;e.__d&&(r=(o=(n=e).__v).__e,(u=n.__P)&&(_=[],(t=s({},o)).__v=o.__v+1,D(u,o,t,n.__n,void 0!==u.ownerSVGElement,null!=o.__h?[r]:null,_,null==r?y(o):r,o.__h),w(_,o),o.__e!=r&&m(o)))})}function b(e,n,_,t,o,r,u,l,f,s){var a,p,v,m,g,k,b,H=t&&t.__k||c,E=H.length;for(_.__k=[],a=0;a<n.length;a++)if(null!=(m=_.__k[a]=null==(m=n[a])||"boolean"==typeof m?null:"string"==typeof m||"number"==typeof m||"bigint"==typeof m?h(null,m,null,null,m):Array.isArray(m)?h(d,{children:m},null,null,null):m.__b>0?h(m.type,m.props,m.key,null,m.__v):m)){if(m.__=_,m.__b=_.__b+1,null===(v=H[a])||v&&m.key==v.key&&m.type===v.type)H[a]=void 0;else for(p=0;p<E;p++){if((v=H[p])&&m.key==v.key&&m.type===v.type){H[p]=void 0;break}v=null}D(e,m,v=v||i,o,r,u,l,f,s),g=m.__e,(p=m.ref)&&v.ref!=p&&(b||(b=[]),v.ref&&b.push(v.ref,null,m),b.push(p,m.__c||g,m)),null!=g?(null==k&&(k=g),"function"==typeof m.type&&null!=m.__k&&m.__k===v.__k?m.__d=f=C(m,f,e):f=x(e,m,v,H,g,f),s||"option"!==_.type?"function"==typeof _.type&&(_.__d=f):e.value=""):f&&v.__e==f&&f.parentNode!=e&&(f=y(v))}for(_.__e=k,a=E;a--;)null!=H[a]&&("function"==typeof _.type&&null!=H[a].__e&&H[a].__e==_.__d&&(_.__d=y(t,a+1)),A(H[a],H[a]));if(b)for(a=0;a<b.length;a++)U(b[a],b[++a],b[++a])}function C(e,n,_){var t,o;for(t=0;t<e.__k.length;t++)(o=e.__k[t])&&(o.__=e,n="function"==typeof o.type?C(o,n,_):x(_,o,o,e.__k,o.__e,n));return n}function x(e,n,_,t,o,r){var u,l,i;if(void 0!==n.__d)u=n.__d,n.__d=void 0;else if(null==_||o!=r||null==o.parentNode)e:if(null==r||r.parentNode!==e)e.appendChild(o),u=null;else{for(l=r,i=0;(l=l.nextSibling)&&i<t.length;i+=2)if(l==o)break e;e.insertBefore(o,r),u=r}return void 0!==u?u:o.nextSibling}function H(e,n,_){"-"===n[0]?e.setProperty(n,_):e[n]=null==_?"":"number"!=typeof _||f.test(n)?_:_+"px"}function E(e,n,_,t,o){var r;e:if("style"===n)if("string"==typeof _)e.style.cssText=_;else{if("string"==typeof t&&(e.style.cssText=t=""),t)for(n in t)_&&n in _||H(e.style,n,"");if(_)for(n in _)t&&_[n]===t[n]||H(e.style,n,_[n])}else if("o"===n[0]&&"n"===n[1])r=n!==(n=n.replace(/Capture$/,"")),n=n.toLowerCase()in e?n.toLowerCase().slice(2):n.slice(2),e.l||(e.l={}),e.l[n+r]=_,_?t||e.addEventListener(n,r?S:P,r):e.removeEventListener(n,r?S:P,r);else if("dangerouslySetInnerHTML"!==n){if(o)n=n.replace(/xlink[H:h]/,"h").replace(/sName$/,"s");else if("href"!==n&&"list"!==n&&"form"!==n&&"tabIndex"!==n&&"download"!==n&&n in e)try{e[n]=null==_?"":_;break e}catch(e){}"function"==typeof _||(null!=_&&(!1!==_||"a"===n[0]&&"r"===n[1])?e.setAttribute(n,_):e.removeAttribute(n))}}function P(e){this.l[e.type+!1](_.event?_.event(e):e)}function S(e){this.l[e.type+!0](_.event?_.event(e):e)}function D(e,n,t,o,r,u,l,i,c){var f,a,p,h,y,m,g,k,C,x,H,E=n.type;if(void 0!==n.constructor)return null;null!=t.__h&&(c=t.__h,i=n.__e=t.__e,n.__h=null,u=[i]),(f=_.__b)&&f(n);try{e:if("function"==typeof E){if(k=n.props,C=(f=E.contextType)&&o[f.__c],x=f?C?C.props.value:f.__:o,t.__c?g=(a=n.__c=t.__c).__=a.__E:("prototype"in E&&E.prototype.render?n.__c=a=new E(k,x):(n.__c=a=new v(k,x),a.constructor=E,a.render=M),C&&C.sub(a),a.props=k,a.state||(a.state={}),a.context=x,a.__n=o,p=a.__d=!0,a.__h=[]),null==a.__s&&(a.__s=a.state),null!=E.getDerivedStateFromProps&&(a.__s==a.state&&(a.__s=s({},a.__s)),s(a.__s,E.getDerivedStateFromProps(k,a.__s))),h=a.props,y=a.state,p)null==E.getDerivedStateFromProps&&null!=a.componentWillMount&&a.componentWillMount(),null!=a.componentDidMount&&a.__h.push(a.componentDidMount);else{if(null==E.getDerivedStateFromProps&&k!==h&&null!=a.componentWillReceiveProps&&a.componentWillReceiveProps(k,x),!a.__e&&null!=a.shouldComponentUpdate&&!1===a.shouldComponentUpdate(k,a.__s,x)||n.__v===t.__v){a.props=k,a.state=a.__s,n.__v!==t.__v&&(a.__d=!1),a.__v=n,n.__e=t.__e,n.__k=t.__k,n.__k.forEach(function(e){e&&(e.__=n)}),a.__h.length&&l.push(a);break e}null!=a.componentWillUpdate&&a.componentWillUpdate(k,a.__s,x),null!=a.componentDidUpdate&&a.__h.push(function(){a.componentDidUpdate(h,y,m)})}a.context=x,a.props=k,a.state=a.__s,(f=_.__r)&&f(n),a.__d=!1,a.__v=n,a.__P=e,f=a.render(a.props,a.state,a.context),a.state=a.__s,null!=a.getChildContext&&(o=s(s({},o),a.getChildContext())),p||null==a.getSnapshotBeforeUpdate||(m=a.getSnapshotBeforeUpdate(h,y)),H=null!=f&&f.type===d&&null==f.key?f.props.children:f,b(e,Array.isArray(H)?H:[H],n,t,o,r,u,l,i,c),a.base=n.__e,n.__h=null,a.__h.length&&l.push(a),g&&(a.__E=a.__=null),a.__e=!1}else null==u&&n.__v===t.__v?(n.__k=t.__k,n.__e=t.__e):n.__e=T(t.__e,n,t,o,r,u,l,c);(f=_.diffed)&&f(n)}catch(e){n.__v=null,(c||null!=u)&&(n.__e=i,n.__h=!!c,u[u.indexOf(i)]=null),_.__e(e,n,t)}}function w(e,n){_.__c&&_.__c(n,e),e.some(function(n){try{e=n.__h,n.__h=[],e.some(function(e){e.call(n)})}catch(e){_.__e(e,n.__v)}})}function T(e,_,t,o,r,u,l,c){var f,s,p,h=t.props,d=_.props,v=_.type,m=0;if("svg"===v&&(r=!0),null!=u)for(;m<u.length;m++)if((f=u[m])&&(f===e||(v?f.localName==v:3==f.nodeType))){e=f,u[m]=null;break}if(null==e){if(null===v)return document.createTextNode(d);e=r?document.createElementNS("http://www.w3.org/2000/svg",v):document.createElement(v,d.is&&d),u=null,c=!1}if(null===v)h===d||c&&e.data===d||(e.data=d);else{if(u=u&&n.call(e.childNodes),s=(h=t.props||i).dangerouslySetInnerHTML,p=d.dangerouslySetInnerHTML,!c){if(null!=u)for(h={},m=0;m<e.attributes.length;m++)h[e.attributes[m].name]=e.attributes[m].value;(p||s)&&(p&&(s&&p.__html==s.__html||p.__html===e.innerHTML)||(e.innerHTML=p&&p.__html||""))}if(function(e,n,_,t,o){var r;for(r in _)"children"===r||"key"===r||r in n||E(e,r,null,_[r],t);for(r in n)o&&"function"!=typeof n[r]||"children"===r||"key"===r||"value"===r||"checked"===r||_[r]===n[r]||E(e,r,n[r],_[r],t)}(e,d,h,r,c),p)_.__k=[];else if(m=_.props.children,b(e,Array.isArray(m)?m:[m],_,t,o,r&&"foreignObject"!==v,u,l,u?u[0]:t.__k&&y(t,0),c),null!=u)for(m=u.length;m--;)null!=u[m]&&a(u[m]);c||("value"in d&&void 0!==(m=d.value)&&(m!==e.value||"progress"===v&&!m)&&E(e,"value",m,h.value,!1),"checked"in d&&void 0!==(m=d.checked)&&m!==e.checked&&E(e,"checked",m,h.checked,!1))}return e}function U(e,n,t){try{"function"==typeof e?e(n):e.current=n}catch(e){_.__e(e,t)}}function A(e,n,t){var o,r;if(_.unmount&&_.unmount(e),(o=e.ref)&&(o.current&&o.current!==e.__e||U(o,null,n)),null!=(o=e.__c)){if(o.componentWillUnmount)try{o.componentWillUnmount()}catch(e){_.__e(e,n)}o.base=o.__P=null}if(o=e.__k)for(r=0;r<o.length;r++)o[r]&&A(o[r],n,"function"!=typeof e.type);t||null==e.__e||a(e.__e),e.__e=e.__d=void 0}function M(e,n,_){return this.constructor(e,_)}n=c.slice,_={__e:function(e,n){for(var _,t,o;n=n.__;)if((_=n.__c)&&!_.__)try{if((t=_.constructor)&&null!=t.getDerivedStateFromError&&(_.setState(t.getDerivedStateFromError(e)),o=_.__d),null!=_.componentDidCatch&&(_.componentDidCatch(e),o=_.__d),o)return _.__E=_}catch(n){e=n}throw e}},t=0,v.prototype.setState=function(e,n){var _;_=null!=this.__s&&this.__s!==this.state?this.__s:this.__s=s({},this.state),"function"==typeof e&&(e=e(s({},_),this.props)),e&&s(_,e),null!=e&&this.__v&&(n&&this.__h.push(n),g(this))},v.prototype.forceUpdate=function(e){this.__v&&(this.__e=!0,e&&this.__h.push(e),g(this))},v.prototype.render=d,o=[],r="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,k.__r=0,l=0;var F,L,N,W=0,R=[],I=_.__b,O=_.__r,V=_.diffed,q=_.__c,B=_.unmount;function $(e,n){_.__h&&_.__h(L,e,W||n),W=0;var t=L.__H||(L.__H={__:[],__h:[]});return e>=t.__.length&&t.__.push({}),t.__[e]}function j(e){return W=1,G(ee,e)}function G(e,n,_){var t=$(F++,2);return t.t=e,t.__c||(t.__=[_?_(n):ee(void 0,n),function(e){var n=t.t(t.__[0],e);t.__[0]!==n&&(t.__=[n,t.__[1]],t.__c.setState({}))}],t.__c=L),t.__}function z(e,n){var t=$(F++,4);!_.__s&&Z(t.__H,n)&&(t.__=e,t.__H=n,L.__h.push(t))}function J(e,n){var _=$(F++,7);return Z(_.__H,n)&&(_.__=e(),_.__H=n,_.__h=e),_.__}function K(){R.forEach(function(e){if(e.__P)try{e.__H.__h.forEach(X),e.__H.__h.forEach(Y),e.__H.__h=[]}catch(n){e.__H.__h=[],_.__e(n,e.__v)}}),R=[]}_.__b=function(e){L=null,I&&I(e)},_.__r=function(e){O&&O(e),F=0;var n=(L=e.__c).__H;n&&(n.__h.forEach(X),n.__h.forEach(Y),n.__h=[])},_.diffed=function(e){V&&V(e);var n=e.__c;n&&n.__H&&n.__H.__h.length&&(1!==R.push(n)&&N===_.requestAnimationFrame||((N=_.requestAnimationFrame)||function(e){var n,_=function(){clearTimeout(t),Q&&cancelAnimationFrame(n),setTimeout(e)},t=setTimeout(_,100);Q&&(n=requestAnimationFrame(_))})(K)),L=void 0},_.__c=function(e,n){n.some(function(e){try{e.__h.forEach(X),e.__h=e.__h.filter(function(e){return!e.__||Y(e)})}catch(t){n.some(function(e){e.__h&&(e.__h=[])}),n=[],_.__e(t,e.__v)}}),q&&q(e,n)},_.unmount=function(e){B&&B(e);var n=e.__c;if(n&&n.__H)try{n.__H.__.forEach(X)}catch(e){_.__e(e,n.__v)}};var Q="function"==typeof requestAnimationFrame;function X(e){var n=L;"function"==typeof e.__c&&e.__c(),L=n}function Y(e){var n=L;e.__c=e.__(),L=n}function Z(e,n){return!e||e.length!==n.length||n.some(function(n,_){return n!==e[_]})}function ee(e,n){return"function"==typeof n?n(e):n}var ne=function(e,n,_,t){var o;n[0]=0;for(var r=1;r<n.length;r++){var u=n[r++],l=n[r]?(n[0]|=u?1:2,_[n[r++]]):n[++r];3===u?t[0]=l:4===u?t[1]=Object.assign(t[1]||{},l):5===u?(t[1]=t[1]||{})[n[++r]]=l:6===u?t[1][n[++r]]+=l+"":u?(o=e.apply(l,ne(e,l,_,["",null])),t.push(o),l[0]?n[0]|=2:(n[r-2]=0,n[r]=o)):t.push(l)}return t},_e=new Map,te=function(e){var n=_e.get(this);return n||(n=new Map,_e.set(this,n)),(n=ne(this,n.get(e)||(n.set(e,n=function(e){for(var n,_,t=1,o="",r="",u=[0],l=function(e){1===t&&(e||(o=o.replace(/^\s*\n\s*|\s*\n\s*$/g,"")))?u.push(0,e,o):3===t&&(e||o)?(u.push(3,e,o),t=2):2===t&&"..."===o&&e?u.push(4,e,0):2===t&&o&&!e?u.push(5,0,!0,o):t>=5&&((o||!e&&5===t)&&(u.push(t,0,o,_),t=6),e&&(u.push(t,e,0,_),t=6)),o=""},i=0;i<e.length;i++){i&&(1===t&&l(),l(i));for(var c=0;c<e[i].length;c++)n=e[i][c],1===t?"<"===n?(l(),u=[u],t=3):o+=n:4===t?"--"===o&&">"===n?(t=1,o=""):o=n+o[0]:r?n===r?r="":o+=n:'"'===n||"'"===n?r=n:">"===n?(l(),t=1):t&&("="===n?(t=5,_=o,o=""):"/"===n&&(t<5||">"===e[i][c+1])?(l(),3===t&&(u=u[0]),t=u,(u=u[0]).push(2,0,t),t=0):" "===n||"\t"===n||"\n"===n||"\r"===n?(l(),t=2):o+=n),3===t&&"!--"===o&&(t=4,u=u[0])}return l(),u}(e)),n),arguments,[])).length>1?n:n[0]}.bind(p);e.h=p,e.html=te,e.render=function(e,t,o){var r,u,l;_.__&&_.__(e,t),u=(r="function"==typeof o)?null:o&&o.__k||t.__k,l=[],D(t,e=(!r&&o||t).__k=p(d,null,[e]),u||i,i,void 0!==t.ownerSVGElement,!r&&o?[o]:u?null:t.firstChild?n.call(t.childNodes):null,l,!r&&o?o:u?u.__e:t.firstChild,r),w(l,e)},e.Component=v,e.createContext=function(e,n){var _={__c:n="__cC"+l++,__:e,Consumer:function(e,n){return e.children(n)},Provider:function(e){var _,t;return this.getChildContext||(_=[],(t={})[n]=this,this.getChildContext=function(){return t},this.shouldComponentUpdate=function(e){this.props.value!==e.value&&_.some(g)},this.sub=function(e){_.push(e);var n=e.componentWillUnmount;e.componentWillUnmount=function(){_.splice(_.indexOf(e),1),n&&n.call(e)}}),e.children}};return _.Provider.__=_.Consumer.contextType=_},e.useState=j,e.useReducer=G,e.useEffect=function(e,n){var t=$(F++,3);!_.__s&&Z(t.__H,n)&&(t.__=e,t.__H=n,L.__H.__h.push(t))},e.useLayoutEffect=z,e.useRef=function(e){return W=5,J(function(){return{current:e}},[])},e.useImperativeHandle=function(e,n,_){W=6,z(function(){"function"==typeof e?e(n()):e&&(e.current=n())},null==_?_:_.concat(e))},e.useMemo=J,e.useCallback=function(e,n){return W=8,J(function(){return e},n)},e.useContext=function(e){var n=L.context[e.__c],_=$(F++,9);return _.c=e,n?(null==_.__&&(_.__=!0,n.sub(L)),n.props.value):e.__},e.useDebugValue=function(e,n){_.useDebugValue&&_.useDebugValue(n?n(e):e)},e.useErrorBoundary=function(e){var n=$(F++,10),_=j();return n.__=e,L.componentDidCatch||(L.componentDidCatch=function(e){n.__&&n.__(e),_[1](e)}),[_[0],function(){_[1](void 0)}]}});</script>
 <script>
 {
+/* Адреса власного сервісу прев'ю (папка worker), напр. 'https://sxovok-preview.ім’я.workers.dev'.
+   Порожньо — прев'ю беруться через microlink з його лімітом. */
+const PREVIEW='https://sxovok-preview.hryvaartem.workers.dev';
 const {html,render,useState,useEffect,useReducer,useRef,useLayoutEffect}=window.htmPreact;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -309,7 +318,7 @@ function noteLimit(r){
  if(r.status!==429&&left!=='0')return;
  limitUntil=reset>Date.now()?Math.min(reset,Date.now()+864e5):Date.now()+36e5;save('sxovok.limit',limitUntil);
 }
-const viaMicrolink=it=>{const L=linkInfo(it.url);return!L.yt&&L.kind!=='image'};
+const viaMicrolink=it=>{const L=linkInfo(it.url);return!PREVIEW&&!L.yt&&L.kind!=='image'};
 const limitAt=()=>(new Date(limitUntil).getDate()===new Date().getDate()?'':'завтра, ')+hm(limitUntil);
 const limitMsg=()=>'наступні прев’ю: '+limitAt();
 const cleanUrl=u=>{const x=parseUrl(u);if(!x)return u;[...x.searchParams.keys()].forEach(k=>{if(/^(utm_.*|fbclid|gclid|igsh|igshid|fqnt)$/i.test(k))x.searchParams.delete(k)});return x.href};
@@ -317,32 +326,44 @@ const cleanUrl=u=>{const x=parseUrl(u);if(!x)return u;[...x.searchParams.keys()]
 async function getInfo(L,it){
  if(L.yt){try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+L.yt));if(r.ok){const j=await r.json();return{title:j.title,description:j.author_name,publisher:'YouTube'}}}catch(e){}return{publisher:'YouTube'}}
  if(L.kind==='image')return{};
+ if(PREVIEW){
+  let r;try{r=await fetch(PREVIEW.replace(/\/$/,'')+'/?url='+encodeURIComponent(L.href||it.url))}catch(e){throw Object.assign(new Error('down'),{down:true})}
+  return r.ok?r.json():{};
+ }
  if(limited())throw Object.assign(new Error('limit'),{limit:true});
  const r=await fetch('https://api.microlink.io/?url='+encodeURIComponent(cleanUrl(L.href||it.url)));noteLimit(r);
  if(r.status===429)throw Object.assign(new Error('limit'),{limit:true});
  const j=await r.json();return j&&j.status==='success'&&j.data||{};
+}
+/* велике зображення зменшується до 640 px, як і раніше */
+async function shrink(b){
+ if(!b||b.size<150e3)return b;
+ try{const im=await createImageBitmap(b),k=Math.max(640/im.width,640/im.height);if(k>=1&&b.size<1e6)return b;
+  const c=document.createElement('canvas');c.width=Math.round(im.width*Math.min(k,1));c.height=Math.round(im.height*Math.min(k,1));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(x=>r(x||b),'image/jpeg',.8))}catch(e){return b}
 }
 async function getBlobFrom(url){try{const r=await fetch(url);if(!r.ok)return null;const b=await r.blob();return /^image\//.test(b.type)&&b.size>500?b:null}catch(e){return null}}
 async function fetchMeta(it){
  const L=linkInfo(it.url);const m={at:Date.now()};
  const d=await getInfo(L,it);
  m.title=String(d.title||'').slice(0,200);m.desc=String(d.description||'').slice(0,400);m.site=String(d.publisher||'').slice(0,80);
- const img=d.image&&d.image.url||(L.yt?`https://i.ytimg.com/vi/${L.yt}/hqdefault.jpg`:'')||(L.kind==='image'?L.href:'')||d.logo&&d.logo.url||'';
- if(img&&/^https:\/\//.test(img)){
-  const b=await getBlobFrom('https://wsrv.nl/?url='+encodeURIComponent(img)+'&w=640&h=640&fit=cover&output=jpg&q=78')||await getBlobFrom(img);
-  if(b){await db.putBlob('pv:'+it.id,b);dropUrl('pv:'+it.id);m.img=1}else m.imgUrl=img;
+ const img=(typeof d.image==='string'?d.image:d.image&&d.image.url)||(L.yt?`https://i.ytimg.com/vi/${L.yt}/hqdefault.jpg`:'')||(L.kind==='image'?L.href:'')||d.logo&&d.logo.url||'';
+ if(img&&/^https?:\/\//.test(img)){
+  const b=PREVIEW?await shrink(await getBlobFrom(PREVIEW.replace(/\/$/,'')+'/img?url='+encodeURIComponent(img))):await getBlobFrom('https://wsrv.nl/?url='+encodeURIComponent(img)+'&w=640&h=640&fit=cover&output=jpg&q=78')||await getBlobFrom(img);
+  if(b){await db.putBlob('pv:'+it.id,b);dropUrl('pv:'+it.id);m.img=1}else if(/^https:/.test(img))m.imgUrl=img;
  }
- it.meta=m;await db.put(it);
+ /* невдала спроба не стирає вже наявне прев'ю */
+ const o=it.meta;if(!m.title&&!m.img&&!m.imgUrl&&o&&(o.title||o.img||o.imgUrl))it.meta=Object.assign({},o,{at:m.at});else it.meta=m;await db.put(it);
 }
 async function refresh(force){
  if(busy||netBlocked||!navigator.onLine)return;busy=true;
- const q=items.filter(i=>i.type==='link'&&!i.deleted&&(force===i.id||!i.meta||Date.now()-i.meta.at>STALE)).sort((a,b)=>(b.id===force)-(a.id===force)||!!a.meta-!!b.meta||b.created-a.created);
+ const q=items.filter(i=>i.type==='link'&&!i.deleted&&(force===i.id||!i.meta||Date.now()-i.meta.at>(i.meta.title||i.meta.img?STALE:3*864e5))).sort((a,b)=>(b.id===force)-(a.id===force)||!!a.meta-!!b.meta||b.created-a.created);
  let wait=0;
  for(const it of q){
   if(!navigator.onLine)break;
   if(limited()&&viaMicrolink(it)){wait++;continue}
   try{await fetchMeta(it);bump()}
-  catch(e){if(e.limit){wait++;continue}if(e instanceof TypeError){netBlocked=true;set({msg:'прев’ю оновлюються лише у файлі'});break}}
+  catch(e){if(e.limit){wait++;continue}if(e.down){set({msg:'сервіс прев’ю недоступний'});busy=false;return}if(e instanceof TypeError){netBlocked=true;set({msg:'прев’ю оновлюються лише у файлі'});break}}
  await new Promise(r=>setTimeout(r,500));
  }
  busy=false;if(!netBlocked)set({msg:wait?limitMsg():''});
@@ -543,6 +564,112 @@ async function merge(d){
  }
  return{add,upd,rm};
 }
+/* ---------- синхронізація між довіреними пристроями ----------
+   Сервіс (той самий Worker, що й для прев'ю) бачить лише зашифровані дані.
+   Ключ шифрування живе тільки на пристроях і передається новому пристрою
+   всередині одноразового коду, який діє 10 хвилин. Медіафайли поки переносяться лише ключем. */
+const SYNC=PREVIEW;
+let sy=load('sxovok.sync');
+S.syncMsg='';S.syncAt=0;
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const syncable=l=>l.filter(i=>i&&i.id&&i.type!=='media');
+const sigOf=l=>syncable(l).map(i=>i.id+':'+(i.updated||0)).sort().join(',');
+let lastSig=null;
+async function api(path,body){
+ const r=await fetch(SYNC.replace(/\/$/,'')+'/sync/'+path,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(j.error||'HTTP '+r.status),{status:r.status});
+ return j;
+}
+const auth=()=>({vid:sy.vid,token:sy.token});
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const hexOf=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function seal(raw,bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(raw),bytes)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return toB64u(o)}
+async function unseal(raw,str){const b=fromB64u(str);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},await aes(raw),b.subarray(12)))}
+async function zip(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));if(typeof CompressionStream==='undefined')return new Uint8Array([0,...raw]);const z=await pipe(raw,new CompressionStream('deflate')),o=new Uint8Array(z.length+1);o[0]=1;o.set(z,1);return o}
+async function unzip(b){const body=b.subarray(1);return JSON.parse(new TextDecoder().decode(b[0]===1?await pipe(body,new DecompressionStream('deflate')):body))}
+function devName(){const u=navigator.userAgent;return /iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Android-телефон':'Android-планшет'):/Windows/.test(u)?'Комп’ютер з Windows':/Mac/.test(u)?'Mac':'Пристрій'}
+function setSy(v){sy=v;save('sxovok.sync',v);lastSig=null;bump()}
+const vaultOf=()=>({v:2,at:Date.now(),items:syncable(items).map(i=>{const o=Object.assign({},i);if(o.meta){o.meta=Object.assign({},o.meta);delete o.meta.img}return o})});
+/* кожен пристрій колись створив власні записи-приклади; після об'єднання лишається один набір.
+   Усі пристрої обирають той самий запис (з найменшим id), тож нічого зайвого не зникає. */
+const EXAMPLE=i=>i.cats.some(c=>c.toLowerCase()==='приклад')&&(i.type==='link'&&/^https:\/\/(developer\.mozilla\.org\/uk\/docs\/Web\/API\/IndexedDB_API|www\.youtube\.com\/watch\?v=jNQXAC9IVRw)$/.test(i.url)?'l:'+i.url:i.type==='note'&&/^Вставте посилання або текст будь-де/.test(i.text||'')?'n':'');
+async function dedupeExamples(){
+ const keep={};
+ for(const i of live()){const k=EXAMPLE(i);if(k&&(!keep[k]||i.id<keep[k].id))keep[k]=i}
+ for(const i of live()){const k=EXAMPLE(i);if(k&&keep[k]!==i){i.deleted=true;i.updated=Date.now();await db.put(i)}}
+}
+let syncing=false,again=false;
+async function syncNow(){
+ if(!sy||!SYNC||!navigator.onLine)return;
+ if(syncing){again=true;return}
+ syncing=true;
+ try{
+  const key=fromB64u(sy.key);
+  for(let n=0;n<4;n++){
+   const g=await api('get',auth());let rsig='';
+   if(g.data){
+    const d=await unzip(await unseal(key,g.data)),list=syncable(Array.isArray(d.items)?d.items:[]);
+    const r=await merge({items:list});if(r.add+r.upd+r.rm){await dedupeExamples();bump();refresh()}
+    rsig=sigOf(list);
+   }
+   const mine=sigOf(items);
+   if(mine===rsig){lastSig=mine;break}
+   try{await api('put',{...auth(),ver:g.ver||0,data:await seal(key,await zip(vaultOf()))});lastSig=mine;break}
+   catch(e){if(e.status!==409)throw e}
+  }
+  S.syncAt=Date.now();S.syncMsg='';
+ }catch(e){
+  if(e.status===401){sy=null;save('sxovok.sync',null);S.syncMsg='Цей пристрій відключено від синхронізації'}
+  else S.syncMsg=e.name==='OperationError'?'Не вдалося розшифрувати дані синхронізації':navigator.onLine?'Сервіс синхронізації недоступний':'Немає інтернету';
+ }
+ syncing=false;bump();
+ if(again){again=false;syncNow()}
+}
+/* після змін на цьому пристрої — за кілька секунд */
+let syT=null;
+function syncSoon(){if(!sy)return;clearTimeout(syT);syT=setTimeout(()=>{if(lastSig!==sigOf(items))syncNow()},3000)}
+async function syncStart(){setSy({...(await api('create',{name:devName()})),key:toB64u(crypto.getRandomValues(new Uint8Array(32)))});await syncNow()}
+const normCode=c=>c.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
+async function codeKeys(c){return{id:hexOf(await sha('sxovok-invite:'+c)),key:await sha('sxovok-key:'+c)}}
+async function syncInvite(){
+ const r=crypto.getRandomValues(new Uint8Array(16)),code=[...r].map(x=>B32[x%32]).join(''),k=await codeKeys(code);
+ const blob=await seal(k.key,new TextEncoder().encode(JSON.stringify({vid:sy.vid,key:sy.key})));
+ const {expires}=await api('invite',{...auth(),id:k.id,blob});
+ return{code:code.match(/.{4}/g).join('-'),until:expires};
+}
+async function syncJoin(input){
+ const c=normCode(input);if(c.length!==16)throw Object.assign(new Error(),{msg:'Код має 16 символів, напр. K7QF-92MX-TR4D-8HWN'});
+ const k=await codeKeys(c);let r;
+ try{r=await api('join',{id:k.id,name:devName()})}catch(e){if(e.status===404)throw Object.assign(e,{msg:'Код не знайдено. Перевірте його або спробуйте ще раз за хвилину.'});throw e}
+ const inner=JSON.parse(new TextDecoder().decode(await unseal(k.key,r.blob)));
+ if(inner.vid!==r.vid)throw new Error('mismatch');
+ setSy({vid:r.vid,token:r.token,device:r.device,key:inner.key});await syncNow();
+}
+function SyncBox(){
+ const [code,setCode]=useState(null),[inp,setInp]=useState(''),[devs,setDevs]=useState(null),[busy,setBusy]=useState(false),[,tick]=useState(0);
+ const loadDevs=()=>api('devices',auth()).then(r=>setDevs(r.devices),()=>{});
+ useEffect(()=>{if(sy)loadDevs()},[sy&&sy.vid]);
+ useEffect(()=>{if(!code)return;const t=setInterval(()=>{tick(x=>x+1);if(Date.now()>code.until)setCode(null)},1000);return()=>clearInterval(t)},[code]);
+ const run=async fn=>{setBusy(true);try{await fn()}catch(e){toast(e.msg||(e.status===401?'Цей пристрій відключено':'Не вдалося: '+(navigator.onLine?'сервіс недоступний':'немає інтернету')))}setBusy(false)};
+ const left=code?Math.max(0,Math.ceil((code.until-Date.now())/1000)):0;
+ const off=d=>{if(!confirm(d.id===sy.device?'Вимкнути синхронізацію на цьому пристрої? Записи тут залишаться.':'Відключити «'+d.name+'»? Він більше не отримуватиме нових змін.'))return;run(async()=>{await api('revoke',{...auth(),device:d.id});if(d.id===sy.device){setSy(null);setDevs(null);toast('Синхронізацію вимкнено')}else{loadDevs();toast('Пристрій відключено')}})};
+ if(!SYNC)return html`<div class="box"><h3>Синхронізація</h3><p>Потрібен власний сервіс із папки worker: впишіть його адресу в PREVIEW на початку коду.</p></div>`;
+ if(!sy)return html`<div class="box"><h3>Синхронізація між пристроями</h3>
+  <p>Записи оновлюються самі при кожному відкритті. Дані шифруються ще на пристрої. Медіафайли поки переносяться лише ключем.</p>
+  ${S.syncMsg&&html`<p>${S.syncMsg}</p>`}
+  <div class="row" style="margin-bottom:12px"><span class="hint">Перший пристрій</span><button class="pri" type="button" disabled=${busy} onClick=${()=>run(syncStart)}>Увімкнути тут</button></div>
+  <div class="nc"><input name="sync-code" aria-label="Код з іншого пристрою" placeholder="Код з іншого пристрою" autocomplete="off" autocapitalize="characters" value=${inp} onInput=${e=>setInp(e.target.value)}/><button type="button" disabled=${busy} onClick=${()=>run(async()=>{await syncJoin(inp);setInp('');toast('Пристрій приєднано')})}>Приєднатися</button></div>
+ </div>`;
+ return html`<div class="box"><h3>Синхронізація між пристроями</h3>
+  <p>${S.syncMsg||(S.syncAt?'Синхронізовано о '+hm(S.syncAt):'Синхронізація увімкнена')}</p>
+  <div class="row"><button type="button" disabled=${busy} onClick=${()=>run(syncNow)}>Синхронізувати</button><button class="pri" type="button" disabled=${busy} onClick=${()=>run(async()=>setCode(await syncInvite()))}>Додати пристрій</button></div>
+  ${code&&html`<div class="code">${code.code}</div><p class="hint">Введіть цей код на новому пристрої в цьому ж вікні. Діє ще ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}, лише один раз.</p>`}
+  ${devs&&html`<div class="devs">${devs.map(d=>html`<div key=${d.id}><b>${d.name}</b><small>${d.id===sy.device?'цей пристрій':whenLabel(d.seen)}</small>${d.id!==sy.device&&html`<button type="button" disabled=${busy} onClick=${()=>off(d)}>Відключити</button>`}</div>`)}</div>`}
+  <div class="row"><span class="hint">Відключений пристрій зберігає вже отримане, але нових змін не бачить.</span><button type="button" disabled=${busy} onClick=${()=>off({id:sy.device})}>Вимкнути тут</button></div>
+ </div>`;
+}
 function Sync({pre}){
  const [media,setMedia]=useState(false),[plain,setPlain]=useState(typeof CompressionStream==='undefined');
  const [key,setKey]=useState(''),[info,setInfo]=useState(''),[inp,setInp]=useState(pre||''),[iinfo,setIinfo]=useState(''),[busy,setBusy]=useState(false);
@@ -550,7 +677,8 @@ function Sync({pre}){
  const make=async()=>{setBusy(true);setInfo('Пакую…');try{const k=await pack(media,plain);setKey(k);setInfo(`${live().length} елементів · ${size(k.length)}`)}catch(e){setInfo('Не вдалося: '+e.message)}setBusy(false)};
  const copy=async()=>{try{await navigator.clipboard.writeText(key);toast('Ключ скопійовано')}catch(e){try{ta.current.focus();ta.current.select()}catch(_){}toast('Виділено — скопіюйте вручну')}};
  const apply=async()=>{setIinfo('Розпаковую…');try{const r=await merge(await unpack(inp));setIinfo(`Нових: ${r.add}, оновлено: ${r.upd}, видалено: ${r.rm}`);setInp('');bump();refresh()}catch(e){setIinfo(e.message)}};
- return html`<h2>Перенесення ключем<button type="button" class="x" aria-label="Закрити" onClick=${()=>set({view:null})}>×</button></h2>
+ return html`<h2>Синхронізація і ключ<button type="button" class="x" aria-label="Закрити" onClick=${()=>set({view:null})}>×</button></h2>
+ <${SyncBox}/>
  <div class="box"><h3>Ключ цього пристрою</h3>
   <p>Ключ — це всі ваші дані, стиснуті в один рядок. Сервера немає: скопіюйте ключ і вставте його на іншому пристрої.</p>
   <label class="ck"><input type="checkbox" name="with-media" checked=${media} onChange=${e=>setMedia(e.target.checked)}/> Додати медіафайли (ключ стане значно довшим)</label>
@@ -593,7 +721,7 @@ function Cats(){
  <div class="tiles">${Object.keys(ICO_N).map(n=>html`<div class="icw" key=${n}><label class="tile"><${Ico} n=${n}/>${ICO_N[n]}<input type="file" name=${"icon-"+n} accept=".svg,image/*" onChange=${e=>pick(n,e.target)}/></label>${S.icons[n]&&html`<${Exit}><button type="button" class="x" aria-label=${'Повернути стандартну іконку: '+ICO_N[n]} onClick=${()=>{const o={...S.icons};delete o[n];setIcons(o)}}>×</button><//>`}</div>`)}</div>`;
 }
 function App(){
- const [,f]=useReducer(x=>x+1,0);bump=()=>{snap();f()};
+ const [,f]=useReducer(x=>x+1,0);bump=()=>{snap();f();syncSoon()};
  const all=live(),c=catCounts();if(S.cat&&!c[S.cat])S.cat=null;
  const q=S.q.trim().toLowerCase(),inCat=!!S.cat;
  const list=all.filter(i=>(S.type==='all'||(S.type==='fav'?i.pinned:i.type===S.type))&&(inCat?i.cats.includes(S.cat):!hiddenItem(i))&&(!q||[titleOf(i),i.url,i.text,i.name,i.cats.join(' '),i.meta&&i.meta.desc].join(' ').toLowerCase().includes(q))).sort((a,b)=>!!b.pinned-!!a.pinned||b.created-a.created);
@@ -650,9 +778,9 @@ document.addEventListener('paste',e=>{
 });
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(fs.length)return set({view:{k:'ed',n:Date.now(),pre:{type:'media',files:fs}}});const t=(e.dataTransfer&&e.dataTransfer.getData('text')||'').trim();if(t)set({view:{k:'ed',n:Date.now(),pre:/^https?:/i.test(t)?{type:'link',url:t}:{type:'note',text:t}}})});
-const net=()=>{set({online:navigator.onLine});if(navigator.onLine)refresh()};
+const net=()=>{set({online:navigator.onLine});if(navigator.onLine){refresh();syncNow()}};
 addEventListener('online',net);addEventListener('offline',net);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();syncNow()}});
 
 /* ---------- старт ---------- */
 const root=document.getElementById('app');root.textContent='';
@@ -664,16 +792,16 @@ render(html`<${App}/>`,root);
  let seeded=false;try{seeded=localStorage.getItem('sxovok.seeded')==='1'}catch(e){}
  if(!items.length&&!seeded){const n=Date.now();
   const ex=[
-   {id:uid(),type:'note',title:'Як цим користуватися',text:'Вставте посилання або текст будь-де на сторінці — відкриється форма.\nПеретягніть файл, щоб зберегти медіа.\nСерце — додати в обране.\n«/» — швидкий пошук.\n«Ключ» — перенести все на інший пристрій без сервера.',cats:['Приклад'],pinned:true,created:n,updated:n},
-   {id:uid(),type:'link',url:'https://developer.mozilla.org/uk/docs/Web/API/IndexedDB_API',title:'',text:'Де живуть дані цього сховку.',cats:['Приклад','Читати'],created:n-1,updated:n-1},
-   {id:uid(),type:'link',url:'https://www.youtube.com/watch?v=jNQXAC9IVRw',title:'',text:'',cats:['Приклад','Відео'],created:n-2,updated:n-2}
+   {id:'ex-howto',type:'note',title:'Як цим користуватися',text:'Вставте посилання або текст будь-де на сторінці — відкриється форма.\nПеретягніть файл, щоб зберегти медіа.\nСерце — додати в обране.\n«/» — швидкий пошук.\n«Ключ» — перенести все на інший пристрій без сервера.',cats:['Приклад'],pinned:true,created:n,updated:n},
+   {id:'ex-mdn',type:'link',url:'https://developer.mozilla.org/uk/docs/Web/API/IndexedDB_API',title:'',text:'Де живуть дані цього сховку.',cats:['Приклад','Читати'],created:n-1,updated:n-1},
+   {id:'ex-yt',type:'link',url:'https://www.youtube.com/watch?v=jNQXAC9IVRw',title:'',text:'',cats:['Приклад','Відео'],created:n-2,updated:n-2}
   ];for(const it of ex){items.push(it);await db.put(it)}
   try{localStorage.setItem('sxovok.seeded','1')}catch(e){}}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
  set({ready:true});
  if(!idb)toast('Сховище браузера недоступне — дані живуть до закриття сторінки');
- refresh();
+ refresh();syncNow();
 })();
 }
 </script>
