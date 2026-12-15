@@ -609,8 +609,9 @@ const hexOf=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
 const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
 async function seal(raw,bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(raw),bytes)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return toB64u(o)}
 async function unseal(raw,str){const b=fromB64u(str);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},await aes(raw),b.subarray(12)))}
-async function zip(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));if(typeof CompressionStream==='undefined')return new Uint8Array([0,...raw]);const z=await pipe(raw,new CompressionStream('deflate')),o=new Uint8Array(z.length+1);o[0]=1;o.set(z,1);return o}
-async function unzip(b){const body=b.subarray(1);return JSON.parse(new TextDecoder().decode(b[0]===1?await pipe(body,new DecompressionStream('deflate')):body))}
+/* без стиснення: Safari до 16.4 не вміє його розпаковувати, а синхронізація має працювати на всіх пристроях */
+async function zip(obj){const raw=new TextEncoder().encode(JSON.stringify(obj)),o=new Uint8Array(raw.length+1);o.set(raw,1);return o}
+async function unzip(b){const body=b.subarray(1);if(b[0]===1&&typeof DecompressionStream==='undefined')throw Object.assign(new Error('old'),{old:true});return JSON.parse(new TextDecoder().decode(b[0]===1?await pipe(body,new DecompressionStream('deflate')):body))}
 function devName(){const u=navigator.userAgent;return /iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Android-телефон':'Android-планшет'):/Windows/.test(u)?'Комп’ютер з Windows':/Mac/.test(u)?'Mac':'Пристрій'}
 function setSy(v){sy=v;save('sxovok.sync',v);lastSig=null;bump()}
 const vaultOf=()=>({v:2,at:Date.now(),items:syncable(items).map(i=>{const o=Object.assign({},i);if(o.meta){o.meta=Object.assign({},o.meta);delete o.meta.img}return o})});
@@ -630,21 +631,23 @@ async function syncNow(){
  try{
   const key=fromB64u(sy.key);
   for(let n=0;n<4;n++){
-   const g=await api('get',auth());let rsig='';
+   const g=await api('get',auth());let rsig='',packed=false;
    if(g.data){
-    const d=await unzip(await unseal(key,g.data)),list=syncable(Array.isArray(d.items)?d.items:[]);
+    const raw=await unseal(key,g.data);packed=raw[0]===1;
+    const d=await unzip(raw),list=syncable(Array.isArray(d.items)?d.items:[]);
     const r=await merge({items:list});if(r.add+r.upd+r.rm){await dedupeExamples();bump();refresh()}
     rsig=sigOf(list);
    }
    const mine=sigOf(items);
-   if(mine===rsig){lastSig=mine;break}
+   /* стиснені старими версіями дані переписуються нестисненими, щоб їх прочитали й старі Safari */
+   if(mine===rsig&&!packed){lastSig=mine;break}
    try{await api('put',{...auth(),ver:g.ver||0,data:await seal(key,await zip(vaultOf()))});lastSig=mine;break}
    catch(e){if(e.status!==409)throw e}
   }
   S.syncAt=Date.now();S.syncMsg='';
  }catch(e){
   if(e.status===401){sy=null;save('sxovok.sync',null);S.syncMsg='Цей пристрій відключено від синхронізації'}
-  else S.syncMsg=e.name==='OperationError'?'Не вдалося розшифрувати дані синхронізації':navigator.onLine?'Сервіс синхронізації недоступний':'Немає інтернету';
+  else S.syncMsg=e.old?'Дані записав новіший пристрій. Відкрийте Сховок на ньому з інтернетом, і синхронізація тут запрацює.':e.name==='OperationError'?'Не вдалося розшифрувати дані синхронізації':!navigator.onLine?'Немає інтернету':e instanceof TypeError&&/fetch|network|load/i.test(e.message)?'Сервіс синхронізації недоступний':'Помилка синхронізації: '+(e.message||e);
  }
  syncing=false;bump();
  if(again){again=false;syncNow()}
