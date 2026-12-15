@@ -309,7 +309,7 @@ function linkInfo(u){
 const KIND={youtube:'YouTube',image:'Зображення',video:'Відео',audio:'Аудіо',pdf:'PDF'};
 
 /* ---------- прев’ю з інтернету ---------- */
-let netBlocked=false,busy=false;const STALE=30*864e5;
+let netBlocked=false,busy=false,refreshAgain=false;const STALE=30*864e5;
 /* microlink дозволяє лише кілька безкоштовних запитів за період; час наступного запам'ятовується */
 let limitUntil=+load('sxovok.limit')||0;
 const limited=()=>Date.now()<limitUntil;
@@ -356,7 +356,8 @@ async function fetchMeta(it){
  const o=it.meta;if(!m.title&&!m.img&&!m.imgUrl&&o&&(o.title||o.img||o.imgUrl))it.meta=Object.assign({},o,{at:m.at});else it.meta=m;await db.put(it);
 }
 async function refresh(force){
- if(busy||netBlocked||!navigator.onLine)return;busy=true;
+ if(busy){refreshAgain=true;return}
+ if(netBlocked||!navigator.onLine)return;busy=true;
  const q=items.filter(i=>i.type==='link'&&!i.deleted&&(force===i.id||!i.meta||Date.now()-i.meta.at>(i.meta.title||i.meta.img?STALE:3*864e5))).sort((a,b)=>(b.id===force)-(a.id===force)||!!a.meta-!!b.meta||b.created-a.created);
  let wait=0;
  for(const it of q){
@@ -367,6 +368,7 @@ async function refresh(force){
  await new Promise(r=>setTimeout(r,500));
  }
  busy=false;if(!netBlocked)set({msg:wait?limitMsg():''});
+ if(refreshAgain){refreshAgain=false;refresh()}
 }
 
 /* ---------- дрібниці ---------- */
